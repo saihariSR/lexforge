@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexForge — Conflict Matrix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#8CA8FF',
+        'on-secondary': '#00174B',
+        'secondary-container': '#1E3266',
+        'on-secondary-container': '#DBE1FF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#943700',
+        'on-tertiary-container': '#FFEDE6',
+        'background': '#0C0E16',
+        'on-background': '#E1E2ED',
+        'surface': '#11131B',
+        'surface-dim': '#0C0E16',
+        'surface-bright': '#373942',
+        'surface-container-lowest': '#0C0E16',
+        'surface-container-low': '#161923',
+        'surface-container': '#1D202B',
+        'surface-container-high': '#252936',
+        'surface-container-highest': '#2F3444',
+        'on-surface': '#E1E2ED',
+        'surface-variant': '#2C3142',
+        'on-surface-variant': '#B8BDD0',
+        'outline': '#7D8399',
+        'outline-variant': '#2F3547',
+        'inverse-surface': '#E1E2ED',
+        'inverse-on-surface': '#191B23',
+        'inverse-primary': '#004AC6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#FCD34D',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'info': '#93C5FD',
+        'on-info': '#172554',
+        'info-container': '#1E3A8A',
+        'on-info-container': '#DBEAFE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] bg-background text-on-surface flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-surface-container-low border-b border-outline-variant px-gutter-md py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2563EB"></rect>
+          <path d="M9 11L16 7L23 11V17C23 21.5 19.8 24.8 16 26C12.2 24.8 9 21.5 9 17V11Z" stroke="#EEF0FF" stroke-width="2"></path>
+          <path d="M13 16H19M16 13V19" stroke="#B4C5FF" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-md text-on-surface">LexForge</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="mobile-nav" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2563EB"></rect>
+            <path d="M9 11L16 7L23 11V17C23 21.5 19.8 24.8 16 26C12.2 24.8 9 21.5 9 17V11Z" stroke="#EEF0FF" stroke-width="2"></path>
+            <path d="M13 16H19M16 13V19" stroke="#B4C5FF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-md text-on-surface">LexForge</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Conflict Resolver</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../new-analysis/NewAnalysis.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span>New Analysis</span>
+          </a>
+          <a href="../regulatory-mapping/RegulatoryMapping.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            <span>Regulatory Mapping</span>
+          </a>
+          <a href="../conflict-matrix/ConflictMatrix.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span>Conflict Matrix</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="../compliance-architecture/ComplianceArchitecture.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>Compliance Architecture</span>
+          </a>
+          <a href="../policy-specification/PolicySpecification.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span>Policy Specification</span>
+          </a>
+          <a href="../amendment-simulator/AmendmentSimulator.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span>Amendment Simulator</span>
+          </a>
+          <a href="../evidence-validation/EvidenceValidation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span>Evidence Validation</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="bg-surface-container rounded p-3 border border-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Active Matter</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">LF-2026-084</span>
+          <span class="font-body text-body-sm text-on-surface">Biometric Fraud Telemetry</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-container-low border-b border-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-on-surface">Cross-Jurisdictional Conflict Matrix</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Cross-Jurisdictional Regulatory Conflict Resolver</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-info-container text-on-info-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+            <span class="font-label text-label-sm">Illustrative Sample Data</span>
+          </span>
+          <a href="../new-analysis/NewAnalysis.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Compliance Analysis</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Conflict Pair 1: Direct Conflict -->
+        <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary">CNF-01</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Centralized US Telemetry vs. Regional Residency &amp; Erasure</h2>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-error-container text-on-error-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Direct Conflict (Critical)</span>
+            </span>
+          </header>
+
+          <!-- Side-by-Side Comparison of Statutory Clauses -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">EU GDPR Art. 17 &amp; Art. 44</span>
+                <span class="font-label text-label-sm text-on-surface-variant">EEA Obligation</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface">Prohibits unapproved third-country transfers of biometric identifiers and mandates immediate erasure upon withdrawal of consent.</p>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-warning">China PIPL Art. 38 &amp; US Fraud Audit</span>
+                <span class="font-label text-label-sm text-on-surface-variant">PRC / US Obligation</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface">PRC mandates domestic storage of sensitive biometric vectors, while US FinCEN fraud audit rules require 365-day centralized retention.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md pt-gutter-xs">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">Conflict Explanation</span>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                A single US-East cluster cannot simultaneously satisfy PRC domestic residency, EU Art. 17 erasure, and US 365-day immutable audit retention on raw biometric payloads.
+              </p>
+            </div>
+            <div class="bg-success-container/30 border border-success/40 rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-success">Proposed Technical Resolution</span>
+                <a href="../compliance-architecture/ComplianceArchitecture.html" class="font-label text-label-sm text-primary hover:underline">View in Architecture →</a>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                Deploy regional inference &amp; vector vaults (EU-Central, CN-Shanghai, US-East) and export only irreversible cryptographic risk scores (HMAC-SHA256) to the global fraud ledger.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Conflict Pair 2: Conditional Overlap -->
+        <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-primary">CNF-02</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Automated SSO Blocking vs. Explainability &amp; Opt-Out</h2>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Conditional Overlap</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary">EU AI Act Art. 14 &amp; GDPR Art. 22</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Human Oversight</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface">Requires human-in-the-loop review and meaningful logic explanation for automated access denials.</p>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-info">CCPA / CPRA §1798.135</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Automated Decisioning</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface">Grants California consumers the right to opt out of automated profiling unless strictly necessary for security.</p>
+            </div>
+          </div>
+
+          <div class="bg-success-container/30 border border-success/40 rounded p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-success">Proposed Technical Resolution</span>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              Route scores above 0.85 to step-up MFA challenge instead of hard lockouts, and log feature-attribution reasons in an immutable regional audit stream for human review.
+            </p>
+          </div>
+        </article>
+      </main>
+
+      <footer class="bg-surface-container-low border-t border-outline-variant px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">gavel</span>
+          <span class="font-body text-body-sm">LexForge provides compliance-engineering drafts for informational purposes only and does not constitute formal legal advice.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline">Sample provisions are illustrative, not verified legal findings.</span>
+      </footer>
+    </div>
+  </div>
+
+
+</body></html>

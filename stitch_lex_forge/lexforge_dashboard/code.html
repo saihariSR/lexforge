@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexForge — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#8CA8FF',
+        'on-secondary': '#00174B',
+        'secondary-container': '#1E3266',
+        'on-secondary-container': '#DBE1FF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#943700',
+        'on-tertiary-container': '#FFEDE6',
+        'background': '#0C0E16',
+        'on-background': '#E1E2ED',
+        'surface': '#11131B',
+        'surface-dim': '#0C0E16',
+        'surface-bright': '#373942',
+        'surface-container-lowest': '#0C0E16',
+        'surface-container-low': '#161923',
+        'surface-container': '#1D202B',
+        'surface-container-high': '#252936',
+        'surface-container-highest': '#2F3444',
+        'on-surface': '#E1E2ED',
+        'surface-variant': '#2C3142',
+        'on-surface-variant': '#B8BDD0',
+        'outline': '#7D8399',
+        'outline-variant': '#2F3547',
+        'inverse-surface': '#E1E2ED',
+        'inverse-on-surface': '#191B23',
+        'inverse-primary': '#004AC6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#FCD34D',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'info': '#93C5FD',
+        'on-info': '#172554',
+        'info-container': '#1E3A8A',
+        'on-info-container': '#DBEAFE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+  <div class="min-h-[1024px] bg-background text-on-surface flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-surface-container-low border-b border-outline-variant px-gutter-md py-3 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2563EB"></rect>
+          <path d="M9 11L16 7L23 11V17C23 21.5 19.8 24.8 16 26C12.2 24.8 9 21.5 9 17V11Z" stroke="#EEF0FF" stroke-width="2"></path>
+          <path d="M13 16H19M16 13V19" stroke="#B4C5FF" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-display text-headline-md text-on-surface">LexForge</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="mobile-nav" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2563EB"></rect>
+            <path d="M9 11L16 7L23 11V17C23 21.5 19.8 24.8 16 26C12.2 24.8 9 21.5 9 17V11Z" stroke="#EEF0FF" stroke-width="2"></path>
+            <path d="M13 16H19M16 13V19" stroke="#B4C5FF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-md text-on-surface">LexForge</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Conflict Resolver</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../new-analysis/NewAnalysis.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span>New Analysis</span>
+          </a>
+          <a href="../regulatory-mapping/RegulatoryMapping.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            <span>Regulatory Mapping</span>
+          </a>
+          <a href="../conflict-matrix/ConflictMatrix.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span>Conflict Matrix</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4</span>
+            </span>
+          </a>
+          <a href="../compliance-architecture/ComplianceArchitecture.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span>Compliance Architecture</span>
+          </a>
+          <a href="../policy-specification/PolicySpecification.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span>Policy Specification</span>
+          </a>
+          <a href="../amendment-simulator/AmendmentSimulator.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span>Amendment Simulator</span>
+          </a>
+          <a href="../evidence-validation/EvidenceValidation.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span>Evidence Validation</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="bg-surface-container rounded p-3 border border-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Active Matter</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">LF-2026-084</span>
+          <span class="font-body text-body-sm text-on-surface">Biometric Fraud Telemetry</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Global Top Header -->
+      <header class="bg-surface-container-low border-b border-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-on-surface">Compliance Engineering Dashboard</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Cross-Jurisdictional Regulatory Conflict Resolver</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-info-container text-on-info-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+            <span class="font-label text-label-sm">Illustrative Sample Data</span>
+          </span>
+          <a href="../new-analysis/NewAnalysis.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Compliance Analysis</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Overview KPI Cards -->
+        <section aria-label="Compliance Overview Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Total Analyses</h2>
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">analytics</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">128</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">+12 this quarter (Illustrative)</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Regulatory Frameworks</h2>
+              <span class="material-symbols-outlined text-info text-[20px] shrink-0" aria-hidden="true">account_balance</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">14</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">EU, US, UK, APAC, LATAM</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Detected Conflicts</h2>
+              <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">warning</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">19</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-error">4 critical cross-border blocks</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Verified Citations</h2>
+              <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">verified</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">342</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">98.4% clause-level grounding</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Regulatory Compliance Overview + Quick Breakdown -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Chart Card -->
+          <article class="xl:col-span-2 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Regulatory Compliance Overview</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Conflict density &amp; technical mitigation coverage across active frameworks (Illustrative)</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant">Q4 2026</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center pt-gutter-sm">
+              <!-- Bar Chart -->
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="font-label text-label-lg text-on-surface">EU GDPR &amp; AI Act</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">92% Mitigated</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-primary-container rounded-full" style="width: 92%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="font-label text-label-lg text-on-surface">China PIPL &amp; DSL</span>
+                    <span class="font-mono text-mono-sm text-warning tabular-nums">68% Mitigated</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 68%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="font-label text-label-lg text-on-surface">California CCPA / CPRA</span>
+                    <span class="font-mono text-mono-sm text-success tabular-nums">96% Mitigated</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 96%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="font-label text-label-lg text-on-surface">UK GDPR &amp; Online Safety</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums">88% Mitigated</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 88%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SVG Donut Summary -->
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md">
+                <svg width="96" height="96" viewBox="0 0 96 96" class="shrink-0" aria-hidden="true">
+                  <circle cx="48" cy="48" r="36" fill="none" stroke="#2F3444" stroke-width="10"></circle>
+                  <circle cx="48" cy="48" r="36" fill="none" stroke="#2563EB" stroke-width="10" stroke-dasharray="160 226" stroke-dashoffset="0" transform="rotate(-90 48 48)"></circle>
+                  <circle cx="48" cy="48" r="36" fill="none" stroke="#FCD34D" stroke-width="10" stroke-dasharray="42 226" stroke-dashoffset="-160" transform="rotate(-90 48 48)"></circle>
+                  <circle cx="48" cy="48" r="36" fill="none" stroke="#FFB4AB" stroke-width="10" stroke-dasharray="24 226" stroke-dashoffset="-202" transform="rotate(-90 48 48)"></circle>
+                  <text x="48" y="52" text-anchor="middle" fill="#E1E2ED" font-family="Archivo" font-size="16" font-weight="700">86%</text>
+                </svg>
+                <div class="flex flex-col gap-2">
+                  <span class="font-title text-title-md text-on-surface">Resolution Readiness</span>
+                  <div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                    <span>Mitigated (109)</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+                    <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                    <span>Conditional (15)</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+                    <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                    <span>Blocked (4)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Quick Action & Active Matter Card -->
+          <article class="bg-gradient-to-br from-surface-container to-secondary-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="inline-flex self-start items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-low text-primary font-mono text-mono-sm">Priority Matter</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Biometric Fraud Telemetry v2.4</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                4 cross-border conflicts detected between EU AI Act Art. 5, GDPR Art. 9, and China PIPL Art. 28 localization mandates.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="../conflict-matrix/ConflictMatrix.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Inspect Conflict Matrix</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../compliance-architecture/ComplianceArchitecture.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-label text-label-lg">View Target Architecture</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Analysis History Table -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Recent Analysis History</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Showing 4 illustrative records</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Analysis ID</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Product Feature</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Jurisdictions</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Updated</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">LF-2026-084</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Biometric Fraud Telemetry v2.4</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">EU, CN, US-CA</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-error-container text-on-error-container tabular-nums">4 Critical</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-12-03</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">LF-2026-081</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">LLM Support Ticket Summarizer</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">EU, UK, US-CA</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container tabular-nums">2 Conditional</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-29</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">LF-2026-079</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Regional Payroll Ledger Sync</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">EU, SG, BR</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-success-container text-on-success-container">Mitigated</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-24</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">LF-2026-075</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Automated Credit Risk Scoring</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">EU, US-NY, UK</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-success-container text-on-success-container">Mitigated</span></td>
+                    <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-18</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Persistent Legal Disclaimer Footer -->
+      <footer class="bg-surface-container-low border-t border-outline-variant px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">gavel</span>
+          <span class="font-body text-body-sm">LexForge provides compliance-engineering drafts for informational purposes only and does not constitute formal legal advice.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-outline">Sample provisions are illustrative, not verified legal findings.</span>
+      </footer>
+    </div>
+  </div>
+
+
+</body></html>

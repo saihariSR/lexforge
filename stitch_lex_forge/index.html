@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexForge — Cross-Jurisdictional Regulatory Conflict Resolver</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEF0FF',
+        'secondary': '#8CA8FF',
+        'on-secondary': '#00174B',
+        'secondary-container': '#1E3266',
+        'on-secondary-container': '#DBE1FF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#943700',
+        'on-tertiary-container': '#FFEDE6',
+        'background': '#0C0E16',
+        'on-background': '#E1E2ED',
+        'surface': '#11131B',
+        'surface-dim': '#0C0E16',
+        'surface-bright': '#373942',
+        'surface-container-lowest': '#0C0E16',
+        'surface-container-low': '#161923',
+        'surface-container': '#1D202B',
+        'surface-container-high': '#252936',
+        'surface-container-highest': '#2F3444',
+        'on-surface': '#E1E2ED',
+        'surface-variant': '#2C3142',
+        'on-surface-variant': '#B8BDD0',
+        'outline': '#7D8399',
+        'outline-variant': '#2F3547',
+        'inverse-surface': '#E1E2ED',
+        'inverse-on-surface': '#191B23',
+        'inverse-primary': '#004AC6',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#FCD34D',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'info': '#93C5FD',
+        'on-info': '#172554',
+        'info-container': '#1E3A8A',
+        'on-info-container': '#DBEAFE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Reddit+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    /* Custom scrollbar for dark enterprise panels */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0C0E16; }
+    ::-webkit-scrollbar-thumb { background: #2F3444; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7D8399; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="lexforge-app" class="min-h-screen bg-background text-on-surface">
+    <!-- Initial boot fallback -->
+    <div class="min-h-screen flex items-center justify-center p-6">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-6 flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary animate-spin text-[20px]" aria-hidden="true">progress_activity</span>
+        <span class="font-body text-body-md text-on-surface">Loading LexForge Workspace...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Modules (order preserved; works via both HTTP server and file://) -->
+  <script defer src="app/data/illustrativeData.js"></script>
+  <script defer src="app/state.js"></script>
+  <script defer src="app/components/shell.js"></script>
+  <script defer src="app/views/dashboard.js"></script>
+  <script defer src="app/views/newAnalysis.js"></script>
+  <script defer src="app/views/regulatoryMapping.js"></script>
+  <script defer src="app/views/conflictMatrix.js"></script>
+  <script defer src="app/views/complianceArchitecture.js"></script>
+  <script defer src="app/views/policySpecification.js"></script>
+  <script defer src="app/views/amendmentSimulator.js"></script>
+  <script defer src="app/views/evidenceValidation.js"></script>
+  <script defer src="app/router.js"></script>
+  <script defer src="app/main.js"></script>
+</body>
+</html>
