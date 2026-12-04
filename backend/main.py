@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 
 from .agents.intake_agent import IntakeValidationError
 from .config import settings
+from .llm.gemini_client import gemini_client
 from .orchestrator import MatterNotFoundError, orchestrator
 from .retrieval.ingestion import IngestionError
 from .retrieval.retriever import retriever
@@ -98,10 +99,11 @@ async def unhandled_exception_handler(_request: Request, exc: Exception) -> JSON
     return JSONResponse(status_code=500, content=payload.model_dump())
 
 
+
 @app.get(
     "/api/health",
     response_model=HealthResponse,
-    summary="Backend health, SQLite status, corpus status, and Gemini readiness",
+    summary="Backend health, SQLite status, corpus status, and LLM readiness",
 )
 async def health_check() -> HealthResponse:
     """Return service health without fabricating corpus or verification claims."""
@@ -109,6 +111,15 @@ async def health_check() -> HealthResponse:
     corpus_status = retriever.load()
     overall_status = (
         "ok" if db_status.status == "ok" and corpus_status.status != "error" else "degraded"
+    )
+
+    provider = settings.llm_provider
+    model = (
+        settings.ollama_model
+        if provider == "ollama"
+        else settings.gemini_model
+        if provider == "gemini"
+        else "unknown"
     )
 
     return HealthResponse(
@@ -119,9 +130,9 @@ async def health_check() -> HealthResponse:
         database=db_status,
         corpus=corpus_status,
         llm=LLMStatus(
-            provider="gemini",
-            configured=settings.is_gemini_configured,
-            model=settings.gemini_model,
+            provider=provider,
+            configured=gemini_client.is_ready(),
+            model=model,
         ),
     )
 

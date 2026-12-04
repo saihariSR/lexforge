@@ -29,6 +29,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(orchestrator.retriever, "corpus_dir", corpus_dir)
     # Keep deterministic offline tests unless explicitly mocked
     monkeypatch.setattr(settings, "gemini_api_key", "")
+    monkeypatch.setattr(settings, "llm_provider", "disabled")
 
     with TestClient(app) as tc:
         yield tc

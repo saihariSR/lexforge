@@ -166,9 +166,13 @@ class LexForgeOrchestrator:
             status_label = "Corpus-Checked · No Direct Conflicts"
 
         modes = {intake_llm_mode, map_llm_mode, cnf_llm_mode, arch_llm_mode, pol_llm_mode}
-        llm_mode = "gemini" if "gemini" in modes else (
-            "deterministic_fallback" if "deterministic_fallback" in modes else "not_invoked"
-        )
+        llm_mode = "ollama" if "ollama" in modes else (
+    "gemini" if "gemini" in modes else (
+        "deterministic_fallback"
+        if "deterministic_fallback" in modes
+        else "not_invoked"
+    )
+)
         llm_notes = [n for n in [intake_llm_note, map_llm_note, cnf_llm_note, arch_llm_note, pol_llm_note] if n]
 
         evidence_chain = EvidenceChainSummary(

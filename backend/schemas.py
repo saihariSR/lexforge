@@ -106,7 +106,7 @@ class CorpusSearchResponse(BaseModel):
 
 
 class LLMStatus(BaseModel):
-    provider: str = "gemini"
+    provider: str = "ollama"
     configured: bool
     model: str
 
@@ -287,7 +287,7 @@ class EvidenceChainSummary(BaseModel):
     citation_checks: List[CitationCheckResult] = Field(default_factory=list)
     verified_citations_count: int = 0
     rejected_citations_count: int = 0
-    llm_mode: Literal["gemini", "deterministic_fallback", "not_invoked"]
+    llm_mode: Literal["ollama", "gemini", "deterministic_fallback", "not_invoked"]
     llm_note: str = ""
 
 

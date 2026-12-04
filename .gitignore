@@ -1,0 +1,64 @@
+
+# ==============================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+backend/.env
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# DATABASES & BACKUPS
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+*.dump
+
+# ==============================
+# NODE.JS
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# BUILD & GENERATED FILES
+# ==============================
+dist/
+build/
+.cache/
+temp/
+tmp/
+
+# ==============================
+# EDITORS & OPERATING SYSTEM
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+project_structure.txt
+backend/corpus/

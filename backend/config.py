@@ -45,6 +45,19 @@ class Settings(BaseModel):
     gemini_model: str = Field(
         default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
     )
+    llm_provider: str = Field(
+    default_factory=lambda: os.getenv("LLM_PROVIDER", "ollama").strip().lower()
+   )
+
+    ollama_base_url: str = Field(
+       default_factory=lambda: os.getenv(
+        "OLLAMA_BASE_URL", "http://127.0.0.1:11434"
+        ).strip().rstrip("/")
+    )
+
+    ollama_model: str = Field(
+        default_factory=lambda: os.getenv("OLLAMA_MODEL", "qwen2.5:3b").strip()
+    )
     supabase_url: str = Field(
         default_factory=lambda: os.getenv("SUPABASE_URL", "").strip().rstrip("/")
     )

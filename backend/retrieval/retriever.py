@@ -262,6 +262,7 @@ class StatutoryRetriever:
             for doc in self.documents
         ]
 
+
     def search(
         self,
         query: str,
@@ -270,19 +271,28 @@ class StatutoryRetriever:
         frameworks: Optional[List[str]] = None,
         document_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
-        """Retrieve relevant statutory sections via BM25 with exact verbatim quotations."""
-        if not self.sections:
+        """Retrieve relevant statutory sections with balanced BM25 ranking."""
+        if not self.sections or top_k <= 0:
             return []
 
         candidates = list(self.sections)
+
         if document_id:
             candidates = [s for s in candidates if s.document_id == document_id]
+
         if jurisdictions:
             jur_set = {j.strip().lower() for j in jurisdictions if j.strip()}
-            candidates = [s for s in candidates if s.jurisdiction_id.lower() in jur_set]
+            candidates = [
+                s for s in candidates
+                if s.jurisdiction_id.lower() in jur_set
+            ]
+
         if frameworks:
             fw_set = {f.strip().lower() for f in frameworks if f.strip()}
-            candidates = [s for s in candidates if s.framework_id.lower() in fw_set]
+            candidates = [
+                s for s in candidates
+                if s.framework_id.lower() in fw_set
+            ]
 
         if not candidates:
             return []
@@ -291,35 +301,171 @@ class StatutoryRetriever:
         if not query_tokens:
             return []
 
-        q_set = set(query_tokens)
+        # Remove generic words that add little legal-search value.
+        stopwords = {
+            "what", "when", "where", "which", "who", "why", "how",
+            "the", "a", "an", "and", "or", "but", "to", "of", "in",
+            "on", "for", "by", "with", "from", "as", "at", "is",
+            "are", "was", "were", "be", "being", "been", "that",
+            "this", "these", "those", "it", "its", "their", "they",
+            "them", "using", "use", "used", "apply", "applies",
+            "applicable", "organizations",
+        }
 
-        # Compute BM25 scores over the candidate subset
-        bm25_scores: List[float]
+        meaningful_tokens = [
+            token for token in query_tokens if token not in stopwords
+        ]
+
+        if not meaningful_tokens:
+            meaningful_tokens = query_tokens
+
+        # Expand common legal terminology variants.
+        expanded_tokens = list(meaningful_tokens)
+
+        if "personal" in meaningful_tokens:
+            if "data" in meaningful_tokens:
+                expanded_tokens.append("information")
+            if "information" in meaningful_tokens:
+                expanded_tokens.append("data")
+
+        if (
+            "artificial" in meaningful_tokens
+            or "intelligence" in meaningful_tokens
+        ):
+            expanded_tokens.append("ai")
+
+        search_tokens = list(dict.fromkeys(expanded_tokens))
+        query_set = set(search_tokens)
+
+        # Give greater weight to the central legal concepts.
+        weights = {
+            "personal": 2.0,
+            "data": 2.0,
+            "information": 2.0,
+            "privacy": 1.8,
+            "processing": 1.6,
+            "process": 1.2,
+            "artificial": 1.5,
+            "intelligence": 1.5,
+            "ai": 1.5,
+            "system": 1.2,
+            "systems": 1.2,
+            "obligation": 1.0,
+            "obligations": 1.0,
+            "requirement": 0.8,
+            "requirements": 0.8,
+            "shall": 0.5,
+            "must": 0.5,
+        }
+
+        total_weight = sum(weights.get(t, 1.0) for t in query_set)
+
+        tokenized_sections = [
+            _tokenize(
+                f"{s.section_number} {s.section_title} {s.exact_text}"
+            )
+            for s in candidates
+        ]
+
         if BM25Okapi is not None:
-            if len(candidates) == len(self.sections) and self._bm25 is not None:
-                bm25_scores = [float(x) for x in self._bm25.get_scores(query_tokens)]
-            else:
-                sub_bm25 = BM25Okapi(
-                    [_tokenize(f"{s.section_number} {s.section_title} {s.exact_text}") for s in candidates]
-                )
-                bm25_scores = [float(x) for x in sub_bm25.get_scores(query_tokens)]
+            bm25 = BM25Okapi(tokenized_sections)
+            raw_scores = [
+                float(score)
+                for score in bm25.get_scores(search_tokens)
+            ]
         else:
-            bm25_scores = [0.0] * len(candidates)
+            raw_scores = [0.0] * len(candidates)
 
-        # Combine BM25 with positive lexical overlap so tiny 1-2 section corpora
-        # (where standard Okapi IDF can clamp to <= 0) never drop exact term matches.
-        scored_items: List[Tuple[StatutorySection, float]] = []
-        for sec, bm25_raw in zip(candidates, bm25_scores):
-            sec_tokens = set(_tokenize(f"{sec.section_number} {sec.section_title} {sec.exact_text}"))
-            overlap_count = len(q_set & sec_tokens)
-            if overlap_count == 0 and bm25_raw <= 0:
+        max_bm25 = max([max(score, 0.0) for score in raw_scores] or [0.0])
+
+        scored_items = []
+
+        for sec, tokens, bm25_raw in zip(
+            candidates, tokenized_sections, raw_scores
+        ):
+            token_set = set(tokens)
+
+            matched_weight = sum(
+                weights.get(token, 1.0)
+                for token in query_set
+                if token in token_set
+            )
+
+            if matched_weight == 0 and bm25_raw <= 0:
                 continue
-            overlap_ratio = overlap_count / max(len(q_set), 1)
-            combined_score = max(bm25_raw, 0.0) + overlap_ratio
+
+            coverage = matched_weight / max(total_weight, 1.0)
+
+            bm25_normalized = (
+                max(bm25_raw, 0.0) / max_bm25
+                if max_bm25 > 0
+                else 0.0
+            )
+
+            text_lower = sec.exact_text.lower()
+
+            # Boost exact legal concepts and phrases.
+            phrase_bonus = 0.0
+
+            phrases = [
+                ("personal data", 0.10),
+                ("personal information", 0.10),
+                ("processing of personal data", 0.12),
+                ("processing of personal information", 0.12),
+                ("artificial intelligence", 0.10),
+                ("high-risk ai system", 0.08),
+                ("data protection", 0.08),
+            ]
+
+            for phrase, bonus in phrases:
+                if phrase in text_lower:
+                    phrase_bonus += bonus
+
+            # Avoid letting amendment cross-references dominate
+            # searches that are not specifically about amendments.
+            amendment_penalty = 1.0
+            if (
+                "amendment to " in text_lower
+                and "amendment" not in query.lower()
+            ):
+                amendment_penalty = 0.65
+
+            combined_score = (
+                0.35 * bm25_normalized
+                + 0.65 * coverage
+                + min(phrase_bonus, 0.30)
+            ) * amendment_penalty
+
             if combined_score > 0:
                 scored_items.append((sec, combined_score))
 
-        scored_items.sort(key=lambda pair: pair[1], reverse=True)
+        scored_items.sort(
+            key=lambda item: item[1],
+            reverse=True,
+        )
+
+        # When multiple frameworks are explicitly requested,
+        # interleave their ranked results to improve coverage.
+        if frameworks and len(frameworks) > 1:
+            grouped = {}
+
+            for sec, score in scored_items:
+                grouped.setdefault(sec.framework_id, []).append((sec, score))
+
+            balanced_items = []
+            framework_order = [
+                framework
+                for framework in frameworks
+                if framework in grouped
+            ]
+
+            # Preserve the requested framework order.
+            for index in range(top_k):
+                for framework in framework_order:
+                    if index < len(grouped[framework]):
+                        balanced_items.append(grouped[framework][index])
+
+            scored_items = balanced_items
 
         return [
             {
